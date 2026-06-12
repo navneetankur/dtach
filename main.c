@@ -36,6 +36,8 @@ int detach_char = '\\' - 64;
 int no_suspend;
 /* The default redraw method. Initially set to unspecified. */
 int redraw_method = REDRAW_UNSPEC;
+/* Clears screen on attach. */
+char clear_on_attach = 1;
 
 /*
 ** The original terminal settings. Shared between the master and attach
@@ -310,6 +312,7 @@ main(int argc, char **argv)
 	{
 		if (master_main(argv, 1, 0) != 0)
 			return 1;
+		clear_on_attach = 0;
 		return attach_main(0);
 	}
 	else if (mode == 'A')

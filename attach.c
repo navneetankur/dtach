@@ -218,7 +218,9 @@ attach_main(int noerror)
 	tcsetattr(0, TCSADRAIN, &cur_term);
 
 	/* Clear the screen. This assumes VT100. */
-	write_buf_or_fail(1, "\33[H\33[J", 6);
+	extern char clear_on_attach;
+	if (clear_on_attach)
+		write_buf_or_fail(1, "\33[H\33[J", 6);
 
 	/* Tell the master that we want to attach. */
 	memset(&pkt, 0, sizeof(struct packet));
